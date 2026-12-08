@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekspedisi Gerak & Gaya - IPA Paket B</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --secondary: #f59e0b;
+    --secondary-dark: #d97706;
+    --bg: #f0fdfa;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --border: #cbd5e1;
+    --radius: 16px;
+    --shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.12), 0 8px 10px -6px rgba(15, 118, 110, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(#99f6e4 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header & Navigasi Atas */
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.15rem;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .score-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    background: rgba(255,255,255,0.18);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .icon-btn:hover {
+    background: rgba(255,255,255,0.3);
+  }
+
+  /* Container Utama */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 16px 40px;
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    animation: fadeIn 0.35s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .screen {
+    display: none;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  /* Tipografi & Elemen UI */
+  h1 {
+    font-size: 1.85rem;
+    color: var(--primary-dark);
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: 1.45rem;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+  }
+
+  .badge-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Form Input */
+  .form-group {
+    margin-bottom: 16px;
+    text-align: left;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1.05rem;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* Tombol Besar & Aksesibel */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 24px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, background-color 0.2s, box-shadow 0.2s;
+    min-height: 52px;
+    text-decoration: none;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.35);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-secondary {
+    background: var(--secondary);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+  }
+
+  .btn-secondary:hover {
+    background: var(--secondary-dark);
+  }
+
+  .btn-outline {
+    background: white;
+    color: var(--primary-dark);
+    border: 2px solid var(--primary);
+  }
+
+  .btn-outline:hover {
+    background: var(--primary-light);
+  }
+
+  .btn-danger-outline {
+    background: white;
+    color: var(--danger);
+    border: 2px solid #fca5a5;
+  }
+
+  .btn-danger-outline:hover {
+    background: var(--danger-bg);
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  /* Info Box Tujuan & Petunjuk */
+  .info-box {
+    background: #f8fafc;
+    border-left: 5px solid var(--primary);
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+  }
+
+  .info-box ul {
+    padding-left: 20px;
+    margin-top: 6px;
+  }
+
+  .info-box li {
+    margin-bottom: 6px;
+    font-size: 1rem;
+  }
+
+  /* Kartu Misi di Dashboard */
+  .progress-wrap {
+    background: #e2e8f0;
+    height: 14px;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 12px 0 22px;
+  }
+
+  .progress-bar {
+    background: linear-gradient(90deg, var(--primary), #14b8a6);
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .mission-card {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .mission-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .mission-card.completed {
+    border-color: var(--success);
+    background: #f0fdf4;
+  }
+
+  .mission-status {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    width: fit-content;
+  }
+
+  .status-pending {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .status-done {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  /* Area Soal & Interaksi */
+  .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #e2e8f0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .practice-notice {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    border: 1px solid #fcd34d;
+  }
+
+  .illustration-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .illustration-box svg {
+    max-width: 100%;
+    height: auto;
+    max-height: 170px;
+  }
+
+  /* Opsi Pilihan Ganda */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 16px 18px;
+    font-size: 1.05rem;
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+
+  .option-btn.selected {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .option-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+
+  .option-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  .option-letter {
+    background: white;
+    border: 2px solid currentColor;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 800;
+  }
+
+  /* Tipe Soal Klasifikasi (Tap & Kelompokkan) */
+  .classify-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .classify-row {
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  @media (min-width: 640px) {
+    .classify-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .classify-label {
+    font-weight: 700;
+    font-size: 1.02rem;
+    flex: 1;
+  }
+
+  .classify-choices {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: white;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .chip-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  /* Tipe Soal Mengurutkan */
+  .sort-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sort-item {
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .sort-rank {
+    background: var(--primary);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .sort-text {
+    flex: 1;
+    font-weight: 600;
+  }
+
+  .sort-arrows {
+    display: flex;
+    gap: 6px;
+  }
+
+  .arrow-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: white;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arrow-btn:hover:not(:disabled) {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+
+  .arrow-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  /* Umpan Balik Jawaban */
+  .feedback-box {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 14px;
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .feedback-box.show {
+    display: block;
+  }
+
+  .feedback-box.correct {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+    color: #14532d;
+  }
+
+  .feedback-box.wrong {
+    background: var(--danger-bg);
+    border: 2px solid var(--danger);
+    color: #7f1d1d;
+  }
+
+  .feedback-title {
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Piagam Penghargaan */
+  .certificate {
+    border: 8px double var(--primary);
+    border-radius: 20px;
+    padding: 32px 24px;
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+    text-align: center;
+    position: relative;
+    margin: 20px 0;
+  }
+
+  .cert-ribbon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 12px;
+  }
+
+  .cert-name {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--secondary);
+    display: inline-block;
+    padding: 4px 24px;
+    margin: 10px 0;
+  }
+
+  .cert-score {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--secondary-dark);
+    margin: 10px 0;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 99px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    z-index: 200;
+    display: none;
+  }
+
+  /* Modal Konfirmasi Reset */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 150;
+  }
+
+  .modal-backdrop.show {
+    display: flex;
+  }
+
+  .modal-box {
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+  }
+
+  /* Canvas Konfeti */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* Aturan Cetak Piagam */
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    #certificateArea, #certificateArea * {
+      visibility: visible;
+    }
+    #certificateArea {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      margin: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <!-- Ikon Roda Gigi / Fisika Inline SVG -->
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+      <span>IPA Paket B: Gerak & Gaya</span>
+    </div>
+    <div class="header-controls">
+      <div class="score-badge" title="Skor Resmi Terkumpul">
+        <span>⭐ Skor:</span>
+        <span id="headerScore">0</span>/100
+      </div>
+      <button id="muteBtn" class="icon-btn" type="button" aria-label="Suara">🔊 Suara</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HALAMAN 1: PEMBUKA & IDENTITAS OPSIONAL -->
+  <section id="screen-welcome" class="screen active">
+    <div class="card">
+      <span class="badge-tag">Pendidikan Kesetaraan • Paket B</span>
+      <h1>Ekspedisi Bengkel & Lintasan Nusantara</h1>
+      <p>Selamat datang, Warga Belajar! Hari ini kamu bertugas menjadi <strong>Asisten Ahli Mekanika</strong> di pusat transportasi dan bengkel rakyat. Tugasmu adalah memecahkan 3 misi lapangan untuk memahami bagaimana benda bergerak dan bagaimana gaya bekerja dalam kehidupan sehari-hari.</p>
+
+      <div class="illustration-box">
+        <!-- Ilustrasi SVG Tema Gerak & Gaya -->
+        <svg viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="110" width="480" height="12" rx="6" fill="#94a3b8"/>
+          <!-- Gerobak / Mobil -->
+          <rect x="120" y="55" width="130" height="42" rx="10" fill="#0f766e"/>
+          <rect x="140" y="32" width="75" height="28" rx="6" fill="#14b8a6"/>
+          <circle cx="150" cy="102" r="14" fill="#1e293b"/>
+          <circle cx="150" cy="102" r="6" fill="#cbd5e1"/>
+          <circle cx="220" cy="102" r="14" fill="#1e293b"/>
+          <circle cx="220" cy="102" r="6" fill="#cbd5e1"/>
+          <!-- Panah Gaya Dorong -->
+          <line x1="40" y1="76" x2="105" y2="76" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="115,76 98,65 98,87" fill="#f59e0b"/>
+          <text x="35" y="58" font-size="13" font-weight="bold" fill="#b45309">Gaya Dorong (F)</text>
+          <!-- Panah Gerak -->
+          <line x1="270" y1="76" x2="365" y2="76" stroke="#0284c7" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/>
+          <polygon points="375,76 358,66 358,86" fill="#0284c7"/>
+          <text x="275" y="58" font-size="13" font-weight="bold" fill="#0369a1">Arah Gerak & Kecepatan</text>
+        </svg>
+      </div>
+
+      <div class="form-group">
+        <label for="inputName">Nama Panggilan (Opsional)</label>
+        <input type="text" id="inputName" class="form-control" placeholder="Contoh: Budi / Siti (Kosongkan jika ingin 'Warga Belajar')" maxlength="40">
+      </div>
+
+      <div class="form-group">
+        <label for="inputPkbm">Asal PKBM / SKB (Opsional)</label>
+        <input type="text" id="inputPkbm" class="form-control" placeholder="Contoh: PKBM Harapan Bangsa" maxlength="50">
+      </div>
+
+      <div class="btn-group">
+        <button id="btnToGuide" class="btn btn-primary btn-block" type="button">Lanjut ke Tujuan & Petunjuk ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 2: TUJUAN PEMBELAJARAN & PETUNJUK -->
+  <section id="screen-guide" class="screen">
+    <div class="card">
+      <span class="badge-tag">Panduan Belajar</span>
+      <h2>Tujuan Pembelajaran & Aturan Misi</h2>
+
+      <div class="info-box">
+        <h3>🎯 Tujuan Pembelajaran</h3>
+        <p style="margin-bottom:6px;">Setelah menyelesaikan ekspedisi ini, kamu diharapkan mampu:</p>
+        <ul>
+          <li>Memahami konsep gerak benda, jarak, perpindahan, kelajuan, dan gerak lurus.</li>
+          <li>Mengidentifikasi pengaruh gaya (dorongan/tarikan) terhadap bentuk, arah, dan kecepatan benda.</li>
+          <li>Menerapkan konsep Hukum Newton dan gaya gesek dalam aktivitas sehari-hari secara tepat.</li>
+        </ul>
+      </div>
+
+      <div class="info-box" style="border-left-color: var(--secondary);">
+        <h3>🧭 Petunjuk Permainan</h3>
+        <ul>
+          <li>Terdapat <strong>3 Misi Lapangan</strong> dengan total <strong>8 tantangan</strong> (Pilihan Ganda, Klasifikasi, dan Mengurutkan).</li>
+          <li>Setiap jawaban benar pada percobaan pertama misi bernilai hingga <strong>100 poin total</strong> (12,5 poin per soal).</li>
+          <li>Kamu bisa mengulang misi untuk berlatih memahami materi, namun <strong>latihan ulang tidak menambah skor resmi</strong>.</li>
+          <li>Selesaikan ketiga misi untuk membuka <strong>Laporan Hasil & Piagam Kelulusan</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="btn-group">
+        <button id="btnBackWelcome" class="btn btn-outline" type="button">⬅ Kembali</button>
+        <button id="btnToMenu" class="btn btn-primary" style="flex:1;" type="button">Masuk ke Menu Misi 🚀</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 3: MENU UTAMA MISI & PROGRES -->
+  <section id="screen-menu" class="screen">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span class="badge-tag">Peta Ekspedisi</span>
+          <h2 id="greetingTitle">Halo, Warga Belajar!</h2>
+          <p id="greetingSub" style="color:var(--text-muted); margin-bottom:0;">Pilih misi di bawah ini untuk memulai eksplorasi IPA.</p>
+        </div>
+        <button id="btnOpenReset" class="btn btn-danger-outline" style="padding:10px 14px; min-height:42px; font-size:0.9rem;" type="button">🔄 Reset Sesi</button>
+      </div>
+
+      <div style="margin-top:18px;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.95rem;">
+          <span>Progres Penyelesaian Misi</span>
+          <span id="progressText">0 dari 3 Misi Selesai</span>
+        </div>
+        <div class="progress-wrap">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div id="missionGrid" class="mission-grid">
+        <!-- Kartu misi diisi otomatis lewat JS -->
+      </div>
+
+      <div id="finalResultBanner" style="display:none; background:var(--success-bg); border:2px solid var(--success); border-radius:16px; padding:20px; text-align:center;">
+        <h3 style="color:#14532d; font-size:1.3rem;">🎉 Selamat! Semua Misi Telah Selesai!</h3>
+        <p style="color:#166534; margin-bottom:14px;">Kamu telah menuntaskan seluruh tantangan Gerak dan Gaya. Lihat skor akhir dan unduh/cetak piagam belajarmu sekarang.</p>
+        <button id="btnViewResult" class="btn btn-primary" type="button">Lihat Hasil Akhir & Piagam 🏆</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 4: AREA BERMAIN MISI -->
+  <section id="screen-play" class="screen">
+    <div class="card">
+      <div class="question-header">
+        <div>
+          <span id="playMissionTag" class="badge-tag" style="margin-bottom:2px;">Misi 1</span>
+          <h3 id="playMissionTitle" style="margin-bottom:0;">Judul Misi</h3>
+        </div>
+        <div style="font-weight:800; color:var(--primary-dark); background:var(--primary-light); padding:6px 14px; border-radius:10px;">
+          Soal <span id="playStepNum">1</span> / <span id="playStepTotal">3</span>
+        </div>
+      </div>
+
+      <div id="practiceBanner" class="practice-notice" style="display:none;">
+        ℹ️ Mode Latihan Ulang: Misi ini sudah pernah diselesaikan. Jawaban benar tidak menambah skor resmi.
+      </div>
+
+      <div id="playIllustration" class="illustration-box"></div>
+
+      <p id="playQuestionText" style="font-size:1.15rem; font-weight:700; color:var(--text);"></p>
+
+      <!-- Wadah Interaksi Dinamis (PG / Klasifikasi / Urutkan) -->
+      <div id="playInteractionArea"></div>
+
+      <!-- Tombol Cek Jawaban (Untuk Klasifikasi & Mengurutkan) -->
+      <div id="submitActionWrap" style="margin-top:18px; display:none;">
+        <button id="btnSubmitAnswer" class="btn btn-primary btn-block" type="button">Periksa Jawaban ✔</button>
+      </div>
+
+      <!-- Kotak Umpan Balik -->
+      <div id="feedbackBox" class="feedback-box">
+        <div id="feedbackTitle" class="feedback-title"></div>
+        <p id="feedbackExplanation" style="margin-bottom:0; font-size:1rem;"></p>
+      </div>
+
+      <div class="btn-group" style="justify-content:space-between;">
+        <button id="btnQuitMission" class="btn btn-outline" type="button">⬅ Menu Misi</button>
+        <button id="btnNextQuestion" class="btn btn-secondary" style="display:none;" type="button">Soal Berikutnya ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 5: HASIL AKHIR & PIAGAM -->
+  <section id="screen-result" class="screen">
+    <div class="card">
+      <span class="badge-tag">Evaluasi Akhir</span>
+      <h2>Laporan Hasil Belajar IPA</h2>
+      <p>Berikut rekapitulasi pencapaianmu pada materi <strong>Gerak dan Gaya (Paket B)</strong>:</p>
+
+      <div id="certificateArea" class="certificate">
+        <svg class="cert-ribbon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="24" r="18" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+          <path d="M22 39L16 58L32 50L48 58L42 39" fill="#0f766e"/>
+          <polygon points="32,14 35,21 42,21 36,26 38,33 32,29 26,33 28,26 22,21 29,21" fill="#ffffff"/>
+        </svg>
+        <div style="font-weight:800; letter-spacing:1.5px; color:var(--primary); text-transform:uppercase; font-size:0.9rem;">Piagam Penghargaan Belajar</div>
+        <div style="font-size:0.95rem; color:var(--text-muted); margin-top:4px;">Diberikan kepada Warga Belajar Paket B:</div>
+        <div id="certStudentName" class="cert-name">Warga Belajar</div>
+        <div id="certPkbmName" style="font-weight:700; color:var(--text-muted); margin-bottom:10px;">Pendidikan Kesetaraan Paket B</div>
+        <p style="max-width:540px; margin:0 auto 10px; font-size:0.98rem;">Telah menyelesaikan seluruh rangkaian <strong>Ekspedisi Gerak dan Gaya</strong> dengan capaian skor akhir:</p>
+        <div class="cert-score"><span id="certFinalScore">0</span> / 100</div>
+        <div id="certPredicate" style="font-weight:800; color:var(--primary-dark); font-size:1.1rem; margin-bottom:12px;">Predikat: Sangat Baik</div>
+        <div id="certDate" style="font-size:0.85rem; color:var(--text-muted);"></div>
+      </div>
+
+      <div id="missionBreakdown" class="info-box">
+        <h3>📊 Rincian Skor Tiap Misi</h3>
+        <ul id="breakdownList"></ul>
+      </div>
+
+      <div class="btn-group">
+        <button id="btnPrintCert" class="btn btn-primary" type="button">🖨️ Cetak / Simpan PDF Piagam</button>
+        <button id="btnCopyReport" class="btn btn-secondary" type="button">📋 Salin Laporan Belajar</button>
+        <button id="btnBackToMenuFromResult" class="btn btn-outline" type="button">⬅ Kembali ke Menu Misi</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Konfirmasi Reset -->
+<div id="resetModal" class="modal-backdrop">
+  <div class="modal-box">
+    <h3>🔄 Reset Sesi Permainan?</h3>
+    <p>Semua progres misi dan skor saat ini akan dihapus sehingga kamu bisa memulai dari awal. Lanjutkan?</p>
+    <div class="btn-group" style="justify-content:flex-end;">
+      <button id="btnCancelReset" class="btn btn-outline" type="button">Batal</button>
+      <button id="btnConfirmReset" class="btn btn-danger-outline" style="background:var(--danger); color:white; border-color:var(--danger);" type="button">Ya, Reset Sesi</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast">Pesan notifikasi</div>
+
+<script>
+(function() {
+  "use strict";
+
+  // ==========================================
+  // 1. DATA MATERI & SOAL (3 MISI, TOTAL 8 SOAL)
+  // ==========================================
+  // Total poin maksimal = 100 (8 soal x 12.5 poin = 100)
+  const MISSIONS = [
+    {
+      id: "m1",
+      number: 1,
+      title: "Misi 1: Lintasan & Gerak Benda",
+      subtitle: "Memahami gerak relatif, jarak, perpindahan, serta GLB dan GLBB.",
+      questions: [
+        {
+          id: "q1_1",
+          type: "mcq",
+          points: 12.5,
+          svg: `<svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="95" width="400" height="10" rx="5" fill="#cbd5e1"/>
+            <rect x="60" y="35" width="180" height="55" rx="10" fill="#0284c7"/>
+            <rect x="80" y="45" width="40" height="22" rx="4" fill="#e0f2fe"/>
+            <rect x="135" y="45" width="40" height="22" rx="4" fill="#e0f2fe"/>
+            <circle cx="95" cy="92" r="11" fill="#1e293b"/>
+            <circle cx="205" cy="92" r="11" fill="#1e293b"/>
+            <circle cx="340" cy="65" r="9" fill="#f59e0b"/>
+            <line x1="340" y1="74" x2="340" y2="95" stroke="#1e293b" stroke-width="4"/>
+            <text x="70" y="25" font-size="12" font-weight="bold" fill="#0369a1">Bus Melaju ➔</text>
+            <text x="305" y="48" font-size="12" font-weight="bold" fill="#b45309">Pengamat di Halte</text>
+          </svg>`,
+          prompt: "Siti duduk tenang di dalam bus antar-kota yang melaju meninggalkan halte. Menurut pengamat yang berdiri di halte, pernyataan yang paling tepat adalah...",
+          options: [
+            "Siti bergerak terhadap halte, tetapi diam terhadap kursi bus",
+            "Siti diam terhadap halte dan juga diam terhadap kursi bus",
+            "Siti bergerak terhadap kursi bus, tetapi diam terhadap halte",
+            "Bus diam terhadap halte karena Siti tidak berjalan di dalam bus"
+          ],
+          correctIndex: 0,
+          explanation: "Gerak bersifat relatif terhadap titik acuan. Terhadap pengamat di halte, posisi Siti berubah sehingga dikatakan bergerak. Namun terhadap kursi bus, posisi Siti tetap sehingga dikatakan diam."
+        },
+        {
+          id: "q1_2",
+          type: "mcq",
+          points: 12.5,
+          svg: `<svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="80" x2="370" y2="80" stroke="#94a3b8" stroke-width="4" stroke-dasharray="6 4"/>
+            <circle cx="60" cy="80" r="10" fill="#16a34a"/>
+            <text x="40" y="108" font-size="12" font-weight="bold" fill="#15803d">Rumah (0 m)</text>
+            <circle cx="350" cy="80" r="10" fill="#dc2626"/>
+            <text x="325" y="108" font-size="12" font-weight="bold" fill="#b91c1c">Warung (300 m)</text>
+            <path d="M 65 65 Q 205 20 345 65" fill="none" stroke="#0f766e" stroke-width="3"/>
+            <text x="165" y="34" font-size="12" font-weight="bold" fill="#0f766e">Berangkat 300 m ➔</text>
+            <path d="M 345 88 Q 205 120 65 88" fill="none" stroke="#f59e0b" stroke-width="3"/>
+            <text x="170" y="122" font-size="12" font-weight="bold" fill="#b45309">⬅ Pulang 300 m</text>
+          </svg>`,
+          prompt: "Pak Ahmad berjalan kaki dari rumah menuju warung sejauh 300 meter, lalu segera pulang kembali ke rumah melalui jalan yang sama. Berapakah jarak tempuh dan perpindahan Pak Ahmad?",
+          options: [
+            "Jarak 300 meter, perpindahan 300 meter",
+            "Jarak 600 meter, perpindahan 0 meter",
+            "Jarak 0 meter, perpindahan 600 meter",
+            "Jarak 600 meter, perpindahan 600 meter"
+          ],
+          correctIndex: 1,
+          explanation: "Jarak adalah panjang seluruh lintasan yang ditempuh (300 m + 300 m = 600 m). Perpindahan adalah perubahan posisi dari titik awal ke titik akhir; karena kembali ke rumah, perpindahannya 0 meter."
+        },
+        {
+          id: "q1_3",
+          type: "classify",
+          points: 12.5,
+          svg: `<svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="30,100 180,100 180,35" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <circle cx="115" cy="52" r="11" fill="#f59e0b"/>
+            <text x="45" y="115" font-size="11" font-weight="bold" fill="#0f766e">Lintasan Miring (Kecepatan Berubah)</text>
+            <line x1="230" y1="80" x2="390" y2="80" stroke="#0284c7" stroke-width="4"/>
+            <rect x="280" y="62" width="36" height="16" rx="4" fill="#0284c7"/>
+            <text x="235" y="115" font-size="11" font-weight="bold" fill="#0369a1">Lintasan Datar (Kecepatan Tetap)</text>
+          </svg>`,
+          prompt: "Kelompokkan peristiwa berikut ke dalam jenis Gerak Lurus Beraturan (GLB) atau Gerak Lurus Berubah Beraturan (GLBB)!",
+          categories: ["GLB (Kecepatan Tetap)", "GLBB (Kecepatan Berubah)"],
+          items: [
+            { text: "Kereta api melaju lurus dengan kecepatan konstan 60 km/jam", answer: 0 },
+            { text: "Buah mangga matang jatuh bebas dari tangkainya ke tanah", answer: 1 },
+            { text: "Sepeda dikayuh menuruni jalan tanjakan yang curam", answer: 1 }
+          ],
+          explanation: "Kereta dengan kecepatan konstan termasuk GLB. Buah jatuh bebas (dipercepat gravitasi) dan sepeda menuruni bukit mengalami perubahan kecepatan sehingga termasuk GLBB."
+        }
+      ]
+    },
+    {
+      id: "m2",
+      number: 2,
+      title: "Misi 2: Pengaruh Gaya & Gesekan",
+      subtitle: "Menganalisis perubahan akibat gaya dan pemanfaatan gaya gesek.",
+      questions: [
+        {
+          id: "q2_1",
+          type: "classify",
+          points: 12.5,
+          svg: `<svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="95" cy="60" r="28" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+            <path d="M75 55 Q95 75 115 55" fill="none" stroke="#b45309" stroke-width="3"/>
+            <text x="45" y="108" font-size="12" font-weight="bold" fill="#92400e">Adonan Ditekan</text>
+            <circle cx="290" cy="60" r="18" fill="#16a34a"/>
+            <path d="M240 60 L268 60 M312 60 L355 35" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+            <text x="235" y="108" font-size="12" font-weight="bold" fill="#115e59">Bola Ditendang Berbelok</text>
+          </svg>`,
+          prompt: "Tentukan pengaruh utama gaya yang terjadi pada masing-masing kejadian di bengkel dan dapur berikut!",
+          categories: ["Mengubah Bentuk Benda", "Mengubah Arah / Gerak Benda"],
+          items: [
+            { text: "Menekan adonan kue atau tanah liat dengan tangan", answer: 0 },
+            { text: "Menarik tuas rem saat motor sedang melaju di jalan", answer: 1 },
+            { text: "Memukul bola kasti yang datang hingga berbalik arah", answer: 1 }
+          ],
+          explanation: "Menekan adonan mengubah bentuk benda. Sementara mengerem motor (memperlambat hingga berhenti) dan memukul bola kasti mengubah keadaan serta arah gerak benda."
+        },
+        {
+          id: "q2_2",
+          type: "mcq",
+          points: 12.5,
+          svg: `<svg viewBox="0 0 420 125" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="90" width="340" height="12" rx="4" fill="#64748b"/>
+            <circle cx="210" cy="58" r="30" fill="#1e293b"/>
+            <circle cx="210" cy="58" r="14" fill="#cbd5e1"/>
+            <path d="M185 38 L195 45 M235 38 L225 45 M185 78 L195 71 M235 78 L225 71" stroke="#f59e0b" stroke-width="4"/>
+            <text x="135" y="20" font-size="13" font-weight="bold" fill="#0f766e">Alur Karet Ban Kendaraan</text>
+          </svg>`,
+          prompt: "Mengapa permukaan ban sepeda motor dan mobil dibuat beralur kasar, sedangkan rantai sepeda justru diberi pelumas (oli)?",
+          options: [
+            "Alur ban memperbesar gaya gesek agar tidak selip; pelumas memperkecil gaya gesek agar rantai tidak aus",
+            "Alur ban memperkecil gaya gesek agar cepat; pelumas memperbesar gaya gesek agar rantai kuat",
+            "Keduanya bertujuan menghilangkan gaya gravitasi pada kendaraan",
+            "Alur ban hanya untuk hiasan, sedangkan pelumas untuk mendinginkan ban"
+          ],
+          correctIndex: 0,
+          explanation: "Gaya gesek ada yang menguntungkan dan merugikan. Ban dibuat beralur kasar untuk memperbesar gaya gesek dengan aspal agar tidak tergelincir. Sebaliknya, rantai diberi oli untuk memperkecil gesekan antarlogam agar tidak cepat aus."
+        },
+        {
+          id: "q2_3",
+          type: "mcq",
+          points: 12.5,
+          svg: `<svg viewBox="0 0 420 125" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="95" width="360" height="10" rx="4" fill="#94a3b8"/>
+            <rect x="165" y="45" width="90" height="50" rx="6" fill="#0f766e"/>
+            <text x="192" y="75" font-size="14" font-weight="bold" fill="#ffffff">Meja</text>
+            <line x1="80" y1="70" x2="155" y2="70" stroke="#16a34a" stroke-width="5"/>
+            <polygon points="163,70 148,62 148,78" fill="#16a34a"/>
+            <text x="72" y="55" font-size="12" font-weight="bold" fill="#15803d">Andi: 40 N ➔</text>
+            <line x1="340" y1="70" x2="265" y2="70" stroke="#dc2626" stroke-width="5"/>
+            <polygon points="257,70 272,62 272,78" fill="#dc2626"/>
+            <text x="265" y="55" font-size="12" font-weight="bold" fill="#b91c1c">⬅ Doni: 25 N</text>
+          </svg>`,
+          prompt: "Andi mendorong meja ke kanan dengan gaya 40 N, sedangkan Doni mendorong meja yang sama ke kiri dengan gaya 25 N. Berapa resultan gaya dan ke mana arah gerak meja?",
+          options: [
+            "65 N ke arah kiri",
+            "65 N ke arah kanan",
+            "15 N ke arah kanan",
+            "15 N ke arah kiri"
+          ],
+          correctIndex: 2,
+          explanation: "Karena kedua gaya berlawanan arah, resultan gaya dihitung dengan selisihnya: 40 N - 25 N = 15 N. Arah gerak mengikuti gaya yang lebih besar, yaitu ke kanan (arah dorongan Andi)."
+        }
+      ]
+    },
+    {
+      id: "m3",
+      number: 3,
+      title: "Misi 3: Hukum Newton dalam Kehidupan",
+      subtitle: "Menerapkan Hukum I, II, dan III Newton pada keselamatan & kerja.",
+      questions: [
+        {
+          id: "q3_1",
+          type: "mcq",
+          points: 12.5,
+          svg: `<svg viewBox="0 0 420 125" xmlns="http://www.w3.org/2000/svg">
+            <rect x="110" y="30" width="200" height="75" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+            <circle cx="195" cy="52" r="12" fill="#0f766e"/>
+            <path d="M195 64 L205 92" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+            <line x1="175" y1="62" x2="215" y2="92" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+            <text x="130" y="20" font-size="12" font-weight="bold" fill="#b45309">Sabuk Pengaman (Hukum Kelembaman)</text>
+          </svg>`,
+          prompt: "Saat mobil direm mendadak, tubuh penumpang terdorong ke depan. Sabuk pengaman melindungi penumpang dari benturan. Peristiwa ini merupakan penerapan dari...",
+          options: [
+            "Hukum I Newton (Sifat kelembaman/inersia benda mempertahankan geraknya)",
+            "Hukum II Newton (Percepatan berbanding terbalik dengan massa)",
+            "Hukum III Newton (Gaya aksi sama dengan gaya reaksi)",
+            "Hukum Archimedes (Gaya angkat ke atas pada zat cair)"
+          ],
+          correctIndex: 0,
+          explanation: "Sesuai Hukum I Newton (kelembaman), benda yang sedang bergerak cenderung mempertahankan keadaan geraknya. Saat mobil berhenti mendadak, tubuh penumpang tetap terdorong maju."
+        },
+        {
+          id: "q3_2",
+          type: "order",
+          points: 12.5,
+          svg: `<svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="65" width="50" height="30" rx="4" fill="#14b8a6"/>
+            <text x="48" y="85" font-size="11" font-weight="bold" fill="#fff">20 kg</text>
+            <rect x="165" y="50" width="65" height="45" rx="4" fill="#0f766e"/>
+            <text x="178" y="77" font-size="11" font-weight="bold" fill="#fff">50 kg</text>
+            <rect x="300" y="35" width="80" height="60" rx="4" fill="#115e59"/>
+            <text x="318" y="70" font-size="11" font-weight="bold" fill="#fff">100 kg</text>
+            <text x="85" y="22" font-size="12" font-weight="bold" fill="#0f766e">Hukum II Newton: a = F / m (Gaya Dorong Sama)</text>
+          </svg>`,
+          prompt: "Berdasarkan Hukum II Newton (a = F / m), jika ketiga gerobak barang berikut didorong dengan besar gaya (F) yang sama kuat, urutkan dari yang percepatannya PALING BESAR ke PALING KECIL!",
+          items: [
+            "Gerobak bermassa 20 kg (berisi kapas)",
+            "Gerobak bermassa 50 kg (berisi beras)",
+            "Gerobak bermassa 100 kg (berisi semen)"
+          ],
+          explanation: "Menurut Hukum II Newton (a = F/m), jika gaya dorong (F) sama, percepatan (a) berbanding terbalik dengan massa (m). Semakin ringan massanya (20 kg), semakin besar percepatannya."
+        }
+      ]
+    }
+  ];
+
+  // ==========================================
+  // 2. AUDIO SINTETIS (WEB AUDIO API)
+  // ==========================================
+  let audioCtx = null;
+  let isMuted = false;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) {
+        audioCtx = new AudioContext();
+      }
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+  }
+
+  function playTone(type) {
+    if (isMuted) return;
+    try {
+      initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === "click") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      } else if (type === "correct") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(523.25, now); // C5
+        osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+        osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        osc.start(now);
+        osc.stop(now + 0.42);
+      } else if (type === "wrong") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(165, now + 0.28);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else if (type === "win") {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = "triangle";
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.frequency.setValueAtTime(freq, now + idx * 0.12);
+          g.gain.setValueAtTime(0.14, now + idx * 0.12);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
+          o.start(now + idx * 0.12);
+          o.stop(now + idx * 0.12 + 0.35);
+        });
+      }
+    } catch (e) {
+      // Abaikan jika browser memblokir audio
+    }
+  }
+
+  // ==========================================
+  // 3. STATE APLIKASI & PENYIMPANAN LOKAL
+  // ==========================================
+  const STORAGE_KEY = "ipa_paket_b_gerak_gaya_v1";
+
+  let state = {
+    studentName: "",
+    pkbmName: "",
+    completedMissions: {}, // { m1: true, m2: false, ... }
+    missionScores: {},     // { m1: 37.5, ... } (hanya tercatat saat pertama kali selesai)
+    currentMissionId: null,
+    currentQIndex: 0,
+    isPracticeMode: false,
+    tempMissionScore: 0,
+    answeredCurrent: false,
+    classifySelections: {},
+    orderList: []
+  };
+
+  function saveState() {
+    try {
+      const toSave = {
+        studentName: state.studentName,
+        pkbmName: state.pkbmName,
+        completedMissions: state.completedMissions,
+        missionScores: state.missionScores
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+    } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state.studentName = parsed.studentName || "";
+        state.pkbmName = parsed.pkbmName || "";
+        state.completedMissions = parsed.completedMissions || {};
+        state.missionScores = parsed.missionScores || {};
+      }
+    } catch (e) {}
+  }
+
+  function getTotalOfficialScore() {
+    let total = 0;
+    for (const mId in state.missionScores) {
+      total += Number(state.missionScores[mId]) || 0;
+    }
+    return Math.round(total);
+  }
+
+  function getCompletedCount() {
+    return MISSIONS.filter(m => state.completedMissions[m.id]).length;
+  }
+
+  // ==========================================
+  // 4. NAVIGASI & RENDER UI
+  // ==========================================
+  const screens = {
+    welcome: document.getElementById("screen-welcome"),
+    guide: document.getElementById("screen-guide"),
+    menu: document.getElementById("screen-menu"),
+    play: document.getElementById("screen-play"),
+    result: document.getElementById("screen-result")
+  };
+
+  function showScreen(name) {
+    Object.values(screens).forEach(s => s.classList.remove("active"));
+    screens[name].classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    updateHeaderScore();
+  }
+
+  function updateHeaderScore() {
+    document.getElementById("headerScore").textContent = getTotalOfficialScore();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => {
+      t.style.display = "none";
+    }, 2600);
+  }
+
+  // Render Menu Misi
+  function renderMissionMenu() {
+    const displayName = state.studentName.trim() || "Warga Belajar";
+    document.getElementById("greetingTitle").textContent = `Halo, ${displayName}!`;
+    document.getElementById("greetingSub").textContent = state.pkbmName.trim()
+      ? `Asal Lembaga: ${state.pkbmName.trim()} • Selesaikan 3 misi untuk meraih piagam.`
+      : "Pilih misi di bawah ini untuk memulai eksplorasi IPA.";
+
+    const doneCount = getCompletedCount();
+    const pct = Math.round((doneCount / MISSIONS.length) * 100);
+    document.getElementById("progressText").textContent = `${doneCount} dari ${MISSIONS.length} Misi Selesai (${pct}%)`;
+    document.getElementById("progressBar").style.width = `${pct}%`;
+
+    const grid = document.getElementById("missionGrid");
+    grid.innerHTML = "";
+
+    MISSIONS.forEach(mission => {
+      const isDone = !!state.completedMissions[mission.id];
+      const maxMissionPts = Math.round(mission.questions.reduce((acc, q) => acc + q.points, 0));
+      const earnedPts = isDone ? Math.round(state.missionScores[mission.id] || 0) : 0;
+
+      const card = document.createElement("div");
+      card.className = `mission-card ${isDone ? "completed" : ""}`;
+      card.innerHTML = `
+        <div>
+          <span class="mission-status ${isDone ? "status-done" : "status-pending"}">
+            ${isDone ? `✔ Selesai (Skor: ${earnedPts}/${maxMissionPts})` : "⏳ Belum Selesai"}
+          </span>
+          <h3>${mission.title}</h3>
+          <p style="font-size:0.95rem; color:var(--text-muted);">${mission.subtitle}</p>
+          <p style="font-size:0.88rem; font-weight:700; color:var(--primary-dark);">Jumlah Tantangan: ${mission.questions.length} Soal</p>
+        </div>
+        <button type="button" class="btn ${isDone ? "btn-outline" : "btn-primary"} btn-block" data-mission="${mission.id}">
+          ${isDone ? "🔁 Latihan Ulang Misi" : "▶ Mulai Misi"}
+        </button>
+      `;
+      card.querySelector("button").addEventListener("click", () => {
+        playTone("click");
+        startMission(mission.id);
+      });
+      grid.appendChild(card);
+    });
+
+    const finalBanner = document.getElementById("finalResultBanner");
+    finalBanner.style.display = doneCount === MISSIONS.length ? "block" : "none";
+  }
+
+  // ==========================================
+  // 5. LOGIKA BERMAIN MISI & EVALUASI SOAL
+  // ==========================================
+  function startMission(missionId) {
+    const mission = MISSIONS.find(m => m.id === missionId);
+    if (!mission) return;
+
+    state.currentMissionId = missionId;
+    state.currentQIndex = 0;
+    state.isPracticeMode = !!state.completedMissions[missionId];
+    state.tempMissionScore = 0;
+
+    showScreen("play");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const mission = MISSIONS.find(m => m.id === state.currentMissionId);
+    const q = mission.questions[state.currentQIndex];
+
+    state.answeredCurrent = false;
+    state.classifySelections = {};
+
+    document.getElementById("playMissionTag").textContent = `Misi ${mission.number}`;
+    document.getElementById("playMissionTitle").textContent = mission.title;
+    document.getElementById("playStepNum").textContent = state.currentQIndex + 1;
+    document.getElementById("playStepTotal").textContent = mission.questions.length;
+
+    document.getElementById("practiceBanner").style.display = state.isPracticeMode ? "block" : "none";
+    document.getElementById("playIllustration").innerHTML = q.svg;
+    document.getElementById("playQuestionText").textContent = q.prompt;
+
+    const fbBox = document.getElementById("feedbackBox");
+    fbBox.className = "feedback-box";
+    document.getElementById("btnNextQuestion").style.display = "none";
+
+    const area = document.getElementById("playInteractionArea");
+    area.innerHTML = "";
+
+    const submitWrap = document.getElementById("submitActionWrap");
+    submitWrap.style.display = "none";
+
+    if (q.type === "mcq") {
+      renderMcq(q, area);
+    } else if (q.type === "classify") {
+      renderClassify(q, area);
+      submitWrap.style.display = "block";
+    } else if (q.type === "order") {
+      renderOrder(q, area);
+      submitWrap.style.display = "block";
+    }
+  }
+
+  // Render Pilihan Ganda
+  function renderMcq(q, container) {
+    const list = document.createElement("div");
+    list.className = "options-list";
+    const letters = ["A", "B", "C", "D"];
+
+    q.options.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+      btn.addEventListener("click", () => {
+        if (state.answeredCurrent) return;
+        evaluateMcq(q, idx, list);
+      });
+      list.appendChild(btn);
+    });
+
+    container.appendChild(list);
+  }
+
+  function evaluateMcq(q, chosenIdx, listEl) {
+    state.answeredCurrent = true;
+    const isCorrect = chosenIdx === q.correctIndex;
+    const buttons = listEl.querySelectorAll(".option-btn");
+
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === q.correctIndex) {
+        btn.classList.add("correct");
+      } else if (idx === chosenIdx && !isCorrect) {
+        btn.classList.add("wrong");
+      }
+    });
+
+    finalizeQuestionResult(isCorrect, q);
+  }
+
+  // Render Klasifikasi
+  function renderClassify(q, container) {
+    const wrap = document.createElement("div");
+    wrap.className = "classify-items";
+
+    q.items.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "classify-row";
+      row.innerHTML = `
+        <div class="classify-label">${idx + 1}. ${item.text}</div>
+        <div class="classify-choices" data-row="${idx}"></div>
+      `;
+      const choicesDiv = row.querySelector(".classify-choices");
+
+      q.categories.forEach((catName, catIdx) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip-btn";
+        chip.textContent = catName;
+        chip.addEventListener("click", () => {
+          if (state.answeredCurrent) return;
+          playTone("click");
+          state.classifySelections[idx] = catIdx;
+          choicesDiv.querySelectorAll(".chip-btn").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+        });
+        choicesDiv.appendChild(chip);
+      });
+
+      wrap.appendChild(row);
+    });
+
+    container.appendChild(wrap);
+  }
+
+  // Render Mengurutkan (Mulai dari urutan teracak agar menantang)
+  function renderOrder(q, container) {
+    // Buat salinan indeks teracak yang tidak langsung sama dengan jawaban benar [0,1,2]
+    let indices = q.items.map((_, i) => i);
+    indices = [2, 0, 1]; // Acak deterministik agar selalu perlu diurutkan pengguna
+    state.orderList = indices.map(i => ({ origIdx: i, text: q.items[i] }));
+
+    const listEl = document.createElement("div");
+    listEl.className = "sort-list";
+    listEl.id = "sortListContainer";
+    container.appendChild(listEl);
+
+    redrawOrderList();
+  }
+
+  function redrawOrderList() {
+    const listEl = document.getElementById("sortListContainer");
+    if (!listEl) return;
+    listEl.innerHTML = "";
+
+    state.orderList.forEach((item, pos) => {
+      const row = document.createElement("div");
+      row.className = "sort-item";
+      row.innerHTML = `
+        <div class="sort-rank">${pos + 1}</div>
+        <div class="sort-text">${item.text}</div>
+        <div class="sort-arrows">
+          <button type="button" class="arrow-btn" aria-label="Naikkan" ${pos === 0 || state.answeredCurrent ? "disabled" : ""}>▲</button>
+          <button type="button" class="arrow-btn" aria-label="Turunkan" ${pos === state.orderList.length - 1 || state.answeredCurrent ? "disabled" : ""}>▼</button>
+        </div>
+      `;
+      const [upBtn, downBtn] = row.querySelectorAll(".arrow-btn");
+      upBtn.addEventListener("click", () => {
+        if (pos > 0 && !state.answeredCurrent) {
+          playTone("click");
+          const temp = state.orderList[pos - 1];
+          state.orderList[pos - 1] = state.orderList[pos];
+          state.orderList[pos] = temp;
+          redrawOrderList();
+        }
+      });
+      downBtn.addEventListener("click", () => {
+        if (pos < state.orderList.length - 1 && !state.answeredCurrent) {
+          playTone("click");
+          const temp = state.orderList[pos + 1];
+          state.orderList[pos + 1] = state.orderList[pos];
+          state.orderList[pos] = temp;
+          redrawOrderList();
+        }
+      });
+      listEl.appendChild(row);
+    });
+  }
+
+  // Evaluasi Tombol "Periksa Jawaban" (Klasifikasi & Urutkan)
+  document.getElementById("btnSubmitAnswer").addEventListener("click", () => {
+    if (state.answeredCurrent) return;
+    const mission = MISSIONS.find(m => m.id === state.currentMissionId);
+    const q = mission.questions[state.currentQIndex];
+
+    if (q.type === "classify") {
+      if (Object.keys(state.classifySelections).length < q.items.length) {
+        showToast("⚠️ Pilih kategori untuk semua pernyataan terlebih dahulu!");
+        return;
+      }
+      state.answeredCurrent = true;
+      let allRight = true;
+      const rows = document.querySelectorAll(".classify-row");
+      q.items.forEach((item, idx) => {
+        const chosen = state.classifySelections[idx];
+        const isItemRight = chosen === item.answer;
+        if (!isItemRight) allRight = false;
+        rows[idx].style.borderColor = isItemRight ? "var(--success)" : "var(--danger)";
+        rows[idx].style.background = isItemRight ? "var(--success-bg)" : "var(--danger-bg)";
+        rows[idx].querySelectorAll(".chip-btn").forEach(b => b.disabled = true);
+      });
+      document.getElementById("submitActionWrap").style.display = "none";
+      finalizeQuestionResult(allRight, q);
+
+    } else if (q.type === "order") {
+      state.answeredCurrent = true;
+      let allRight = true;
+      state.orderList.forEach((item, pos) => {
+        if (item.origIdx !== pos) allRight = false;
+      });
+      redrawOrderList();
+      const rows = document.querySelectorAll(".sort-item");
+      rows.forEach((r, pos) => {
+        const rightPos = state.orderList[pos].origIdx === pos;
+        r.style.borderColor = rightPos ? "var(--success)" : "var(--danger)";
+        r.style.background = rightPos ? "var(--success-bg)" : "var(--danger-bg)";
+      });
+      document.getElementById("submitActionWrap").style.display = "none";
+      finalizeQuestionResult(allRight, q);
+    }
+  });
+
+  function finalizeQuestionResult(isCorrect, q) {
+    if (isCorrect) {
+      playTone("correct");
+      if (!state.isPracticeMode) {
+        state.tempMissionScore += q.points;
+      }
+    } else {
+      playTone("wrong");
+    }
+
+    const fbBox = document.getElementById("feedbackBox");
+    const fbTitle = document.getElementById("feedbackTitle");
+    const fbExp = document.getElementById("feedbackExplanation");
+
+    fbBox.className = `feedback-box show ${isCorrect ? "correct" : "wrong"}`;
+    fbTitle.textContent = isCorrect
+      ? (state.isPracticeMode ? "✔ Tepat Sekali! (Mode Latihan)" : `✔ Jawaban Benar! (+${q.points} Poin)`)
+      : "✖ Kurang Tepat, Mari Pelajari Penjelasannya:";
+    fbExp.textContent = q.explanation;
+
+    const mission = MISSIONS.find(m => m.id === state.currentMissionId);
+    const nextBtn = document.getElementById("btnNextQuestion");
+    nextBtn.style.display = "inline-flex";
+    nextBtn.textContent = state.currentQIndex < mission.questions.length - 1
+      ? "Soal Berikutnya ➔"
+      : "Selesaikan Misi ✔";
+  }
+
+  document.getElementById("btnNextQuestion").addEventListener("click", () => {
+    playTone("click");
+    const mission = MISSIONS.find(m => m.id === state.currentMissionId);
+    if (state.currentQIndex < mission.questions.length - 1) {
+      state.currentQIndex++;
+      renderQuestion();
+    } else {
+      // Misi selesai!
+      if (!state.isPracticeMode) {
+        state.completedMissions[mission.id] = true;
+        state.missionScores[mission.id] = state.tempMissionScore;
+        saveState();
+      }
+      updateHeaderScore();
+
+      if (getCompletedCount() === MISSIONS.length && !state.isPracticeMode) {
+        playTone("win");
+        launchConfetti();
+        showResultScreen();
+      } else {
+        showToast(`🎉 ${mission.title} selesai!`);
+        renderMissionMenu();
+        showScreen("menu");
+      }
+    }
+  });
+
+  // ==========================================
+  // 6. HALAMAN HASIL, PIAGAM & KONFETI
+  // ==========================================
+  function showResultScreen() {
+    const totalScore = getTotalOfficialScore();
+    const displayName = state.studentName.trim() || "Warga Belajar";
+    const pkbmText = state.pkbmName.trim() ? state.pkbmName.trim() : "Pendidikan Kesetaraan Paket B";
+
+    document.getElementById("certStudentName").textContent = displayName;
+    document.getElementById("certPkbmName").textContent = pkbmText;
+    document.getElementById("certFinalScore").textContent = totalScore;
+
+    let pred = "Perlu Pendalaman Materi";
+    if (totalScore >= 85) pred = "Predikat: Sangat Kompeten (Istimewa)";
+    else if (totalScore >= 70) pred = "Predikat: Kompeten (Baik)";
+    else if (totalScore >= 50) pred = "Predikat: Cukup Kompeten";
+    document.getElementById("certPredicate").textContent = pred;
+
+    const now = new Date();
+    const dateStr = now.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    document.getElementById("certDate").textContent = `Diterbitkan pada ${dateStr} • Modul Mandiri IPA Paket B`;
+
+    const breakdownList = document.getElementById("breakdownList");
+    breakdownList.innerHTML = "";
+    MISSIONS.forEach(m => {
+      const maxPts = Math.round(m.questions.reduce((acc, q) => acc + q.points, 0));
+      const gotPts = Math.round(state.missionScores[m.id] || 0);
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${m.title}:</strong> ${gotPts} dari ${maxPts} poin`;
+      breakdownList.appendChild(li);
+    });
+
+    showScreen("result");
+  }
+
+  // Salin Laporan ke Clipboard
+  document.getElementById("btnCopyReport").addEventListener("click", () => {
+    const displayName = state.studentName.trim() || "Warga Belajar";
+    const pkbmText = state.pkbmName.trim() || "-";
+    const totalScore = getTotalOfficialScore();
+    const lines = [
+      "=== LAPORAN BELAJAR IPA PAKET B ===",
+      "Materi: Gerak dan Gaya",
+      `Nama Warga Belajar: ${displayName}`,
+      `Asal PKBM/SKB: ${pkbmText}`,
+      `Skor Akhir: ${totalScore} / 100`,
+      "Rincian Misi:"
+    ];
+    MISSIONS.forEach(m => {
+      const maxPts = Math.round(m.questions.reduce((acc, q) => acc + q.points, 0));
+      const gotPts = Math.round(state.missionScores[m.id] || 0);
+      lines.push(`- ${m.title}: ${gotPts}/${maxPts}`);
+    });
+    const reportText = lines.join("\n");
+
+    const ta = document.createElement("textarea");
+    ta.value = reportText;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      playTone("click");
+      showToast("📋 Laporan belajar berhasil disalin!");
+    } catch (e) {
+      showToast("Gagal menyalin laporan.");
+    }
+    document.body.removeChild(ta);
+  });
+
+  // Cetak / PDF Piagam
+  document.getElementById("btnPrintCert").addEventListener("click", () => {
+    playTone("click");
+    window.print();
+  });
+
+  // Konfeti Singkat Berbasis Canvas
+  function launchConfetti() {
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ["#0f766e", "#14b8a6", "#f59e0b", "#ef4444", "#3b82f6"];
+    const pieces = Array.from({ length: 85 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      w: 8 + Math.random() * 8,
+      h: 6 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vy: 2.5 + Math.random() * 3.5,
+      vx: -1.5 + Math.random() * 3,
+      rot: Math.random() * 360
+    }));
+
+    let frame = 0;
+    function step() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += 4;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      frame++;
+      if (frame < 150) {
+        requestAnimationFrame(step);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ==========================================
+  // 7. EVENT LISTENER NAVIGASI & RESET
+  // ==========================================
+  document.getElementById("muteBtn").addEventListener("click", function() {
+    isMuted = !isMuted;
+    this.textContent = isMuted ? "🔇 Bisu" : "🔊 Suara";
+    if (!isMuted) playTone("click");
+  });
+
+  document.getElementById("btnToGuide").addEventListener("click", () => {
+    playTone("click");
+    state.studentName = document.getElementById("inputName").value;
+    state.pkbmName = document.getElementById("inputPkbm").value;
+    saveState();
+    showScreen("guide");
+  });
+
+  document.getElementById("btnBackWelcome").addEventListener("click", () => {
+    playTone("click");
+    showScreen("welcome");
+  });
+
+  document.getElementById("btnToMenu").addEventListener("click", () => {
+    playTone("click");
+    renderMissionMenu();
+    showScreen("menu");
+  });
+
+  document.getElementById("btnQuitMission").addEventListener("click", () => {
+    playTone("click");
+    renderMissionMenu();
+    showScreen("menu");
+  });
+
+  document.getElementById("btnViewResult").addEventListener("click", () => {
+    playTone("win");
+    showResultScreen();
+  });
+
+  document.getElementById("btnBackToMenuFromResult").addEventListener("click", () => {
+    playTone("click");
+    renderMissionMenu();
+    showScreen("menu");
+  });
+
+  // Modal Reset Sesi
+  const resetModal = document.getElementById("resetModal");
+  document.getElementById("btnOpenReset").addEventListener("click", () => {
+    playTone("click");
+    resetModal.classList.add("show");
+  });
+
+  document.getElementById("btnCancelReset").addEventListener("click", () => {
+    playTone("click");
+    resetModal.classList.remove("show");
+  });
+
+  document.getElementById("btnConfirmReset").addEventListener("click", () => {
+    playTone("click");
+    state.completedMissions = {};
+    state.missionScores = {};
+    state.currentMissionId = null;
+    state.currentQIndex = 0;
+    state.tempMissionScore = 0;
+    saveState();
+    resetModal.classList.remove("show");
+    updateHeaderScore();
+    renderMissionMenu();
+    showToast("🔄 Sesi permainan telah direset.");
+  });
+
+  // Inisialisasi saat halaman dimuat
+  window.addEventListener("DOMContentLoaded", () => {
+    loadState();
+    document.getElementById("inputName").value = state.studentName;
+    document.getElementById("inputPkbm").value = state.pkbmName;
+    updateHeaderScore();
+  });
+})();
+</script>
+</body>
+</html>
